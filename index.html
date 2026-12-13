@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tek Çizgi Kelime — 30 saniye, 1 kelime, tek çizgi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<meta name="description" content="Kullanıcıya rastgele bir kelime verilir; sadece 30 saniye içinde tek bir çizgi (tek parça) ile o kelimeyi tasvir etmeye çalışır. Çizim otomatik olarak kaydedilir.">
+<meta name="theme-color" content="#1ABC9C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tek Çizgi Kelime — Her Gün 1 Proje">
+<meta property="og:description" content="30 saniye, 1 kelime, **kalemin kağıdan kalkmaması**. Çiz, kaydet, kartını paylaş.">
+<meta property="og:url" content="https://tassamet47.github.io/tek-cizgi-kelime/">
+<meta property="og:image" content="https://tassamet47.github.io/tek-cizgi-kelime/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tassamet47.github.io/tek-cizgi-kelime/og-image.png">
+</head>
+<body>
+
+<!-- Açılış: fırça patlaması → beyaz tuval → kendini çizen çizgi → ucunda ışık -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-canvas"></div>
+  <svg class="intro-line" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet">
+    <path class="glow" pathLength="1" d="M30 150 C 60 40, 120 40, 130 110 S 190 200, 215 120 S 250 30, 290 90 S 330 170, 370 70"/>
+    <path class="ink" pathLength="1" d="M30 150 C 60 40, 120 40, 130 110 S 190 200, 215 120 S 250 30, 290 90 S 330 170, 370 70"/>
+  </svg>
+  <div class="intro-tip"></div>
+  <p class="intro-title">Tek Çizgi Kelime</p>
+</div>
+
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#home" aria-label="Tek Çizgi Kelime ana sayfa">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0d1f1b"/><path d="M9 31 C14 10 22 10 23 24 S31 40 34 22 S38 14 40 17" fill="none" stroke="#1ABC9C" stroke-width="3.4" stroke-linecap="round"/><circle cx="40" cy="17" r="3.2" fill="#fff"/></svg>
+      <span>Tek Çizgi Kelime</span>
+    </a>
+    <a class="donate" href="https://www.shopier.com/TheGELISIM/54128400" target="_blank" rel="noopener">☕ Destek ol</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ANA SAYFA -->
+    <section id="v-home" class="view" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow">Her gün 1 proje · Çizim oyunu</p>
+        <h1 id="homeTitle">30 saniye, 1 kelime,<br><em>kalem kağıttan kalkmaz.</em></h1>
+        <p class="lead">Sana bir kelime veririz. Sen kalemini hiç kaldırmadan <strong>tek bir çizgiyle</strong> anlatmaya çalışırsın. Çizgin otomatik olarak galerine kaydolur.</p>
+
+        <div class="chips" role="group" aria-label="Kelime kategorisi">
+          <button class="chip is-on" data-cat="" aria-pressed="true">Hepsi</button>
+        </div>
+
+        <div class="cta-row">
+          <button id="goPlay" class="btn primary big">Kelime al <span aria-hidden="true">→</span></button>
+          <button id="goDaily" class="btn ghost">Bugünün kelimesi</button>
+        </div>
+        <p class="tiny" id="dailyHint"></p>
+      </div>
+
+      <ol class="steps" aria-label="Nasıl oynanır">
+        <li><b>1</b><span><strong>Kelime al</strong>Rastgele bir kelime gelir.</span></li>
+        <li><b>2</b><span><strong>Tek parça çiz</strong>Süre, kalemi koyunca başlar. Kalemi kaldırırsan çizim biter.</span></li>
+        <li><b>3</b><span><strong>Bitir &amp; kartını paylaş</strong>Çizgin kaydolur, kart hazır olur.</span></li>
+      </ol>
+
+      <div class="statrow" id="homeStats" hidden>
+        <div><b id="stCount">0</b><span>çizgi</span></div>
+        <div><b id="stStreak">0</b><span>gün seri</span></div>
+        <div><b id="stFav">0</b><span>favori</span></div>
+      </div>
+    </section>
+
+    <!-- ÇİZİM -->
+    <section id="v-play" class="view" hidden aria-labelledby="wordText">
+      <div class="word-head">
+        <div class="word-meta">
+          <span class="tag" id="wordCat">Hayvan</span>
+          <span class="tag lvl" id="wordLvl">Kolay</span>
+        </div>
+        <p class="label">Senin kelimen</p>
+        <h2 id="wordText" class="word">Kedi</h2>
+        <p class="hint" id="hintText" hidden></p>
+        <div class="word-actions" id="preActions">
+          <button class="link-btn" id="hintBtn">💡 İpucu</button>
+          <button class="link-btn" id="swapBtn">🔀 Başka kelime</button>
+        </div>
+      </div>
+
+      <div class="timerbar" aria-hidden="true"><i id="timeFill"></i></div>
+      <div class="timerline">
+        <span id="timeNum" class="timenum" aria-live="off">30</span><span class="unit">sn</span>
+        <span class="status" id="status" role="status" aria-live="polite">Kalemi tuvale koy, süre başlasın.</span>
+      </div>
+
+      <div class="pad-wrap">
+        <div class="pad" id="padBox">
+          <canvas id="pad" aria-label="Çizim alanı. Parmağınla veya fareyle kalemini kaldırmadan çiz."></canvas>
+          <div class="pad-hint" id="padHint"><span>✍️</span>Parmağını ya da farenin sol tuşunu bırakmadan çiz</div>
+          <div class="pad-tip" id="padTip"></div>
+        </div>
+      </div>
+
+      <div class="play-actions">
+        <button class="btn primary" id="finishBtn" disabled>Bitir</button>
+        <button class="btn ghost" id="autoBtn" title="Dokunmadan dene: rastgele bir çizgi çizer">Dokunmadan dene</button>
+      </div>
+      <p class="tiny center">Ekrana dokunamıyor musun? “Dokunmadan dene” rastgele bir çizgi çizer.</p>
+    </section>
+
+    <!-- SONUÇ -->
+    <section id="v-result" class="view" hidden aria-labelledby="resTitle">
+      <p class="eyebrow center" id="resBadge">Tek Nefes</p>
+      <h2 id="resTitle" class="res-title">Çizgin hazır!</h2>
+      <figure class="card" id="resCard">
+        <div class="paper"><div id="resSvg"></div></div>
+        <figcaption><span class="cap-word" id="resWord">Kedi</span><span class="cap-sub">tek çizgi · <span id="resDur">12</span> sn</span></figcaption>
+      </figure>
+      <ul class="facts" id="resFacts"></ul>
+      <p class="saved" id="resSaved" role="status">✓ Galeriye kaydedildi</p>
+      <div class="res-actions">
+        <button class="btn primary big" id="shareBtn">📤 Kartını paylaş</button>
+        <div class="two">
+          <button class="btn ghost" id="replayBtn">▶ Yeniden izle</button>
+          <button class="btn ghost" id="retryBtn">↻ Tekrar dene</button>
+        </div>
+        <button class="btn soft" id="nextBtn">Yeni kelime →</button>
+      </div>
+      <aside class="support">
+        <p><strong>Beğendin mi?</strong> Bu proje reklamsız ve ücretsiz. Bir çay ısmarlamak istersen:</p>
+        <a class="donate wide" href="https://www.shopier.com/TheGELISIM/54128400" target="_blank" rel="noopener">☕ Destek ol</a>
+      </aside>
+    </section>
+
+    <!-- GALERİ -->
+    <section id="v-gallery" class="view" hidden aria-labelledby="galTitle">
+      <h2 id="galTitle" class="h2">Mikro Sanat Galerisi</h2>
+      <p class="lead small">Çizdiğin tüm tek çizgiler burada, yalnızca bu cihazda saklanır.</p>
+      <div class="seg" role="group" aria-label="Galeri süzgeci">
+        <button class="seg-b is-on" data-f="all" aria-pressed="true">Hepsi</button>
+        <button class="seg-b" data-f="fav" aria-pressed="false">♥ Favoriler</button>
+      </div>
+      <div id="galGrid" class="grid"></div>
+      <div id="galEmpty" class="empty" hidden>
+        <div class="empty-art" aria-hidden="true"></div>
+        <p><strong>Henüz bir çizgin yok.</strong><br>İlk kelimeni al, ilk çizgini galeriye as.</p>
+        <button class="btn primary" data-go="play">İlk kelimeyi al</button>
+      </div>
+      <h3 class="h3">Stüdyo seçkisi</h3>
+      <p class="lead small">Tek çizgiyle neler yapılabileceğine ilham:</p>
+      <div id="exGrid" class="grid"></div>
+    </section>
+
+    <!-- NASIL -->
+    <section id="v-how" class="view" hidden aria-labelledby="howTitle">
+      <h2 id="howTitle" class="h2">Nasıl oynanır?</h2>
+      <div class="rule-card">
+        <h3>Altın kural</h3>
+        <p>Çizgi <strong>tek parça</strong> olmalı. Parmağını (ya da fare tuşunu) kaldırdığın an çizim biter. Süre ilk dokunuşta başlar ve <strong>30 saniye</strong> sürer.</p>
+      </div>
+      <ul class="tips">
+        <li><b>Önce düşün</b> Süre başlamadan önce kelimeyi aklında şekillendir; süre ilk dokunuşta başlıyor.</li>
+        <li><b>Çizgiyi geri sar</b> Aynı yerden tekrar geçmek serbest. Kapı, göz, kanat için çizgiyi geri sür.</li>
+        <li><b>Sade ol</b> En çok beğenilen çizgiler az ayrıntılı, çok net olanlar.</li>
+        <li><b>İpucu al</b> Kelime zor mu? “İpucu” düğmesi başlangıç için küçük bir fikir verir.</li>
+      </ul>
+      <div class="rule-card soft">
+        <h3>Gizlilik</h3>
+        <p>Hesap yok, sunucu yok. Çizimlerin yalnızca tarayıcında saklanır. Paylaşmak istediğin zaman sen karar verirsin.</p>
+        <button class="btn danger" id="wipeBtn">Tüm verilerimi sil</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="foot-link" href="https://tassamet47.github.io/hergun1proje/" target="_blank" rel="noopener">Her Gün 1 Proje · hergun1site</a>
+  </footer>
+
+  <nav class="tabs" aria-label="Ana gezinme">
+    <button class="tab is-on" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg><span>Ana sayfa</span></button>
+    <button class="tab" data-go="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 5-6 8-9s5-3 8-7M14 4l6 6"/></svg><span>Çiz</span></button>
+    <button class="tab" data-go="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6 15c3-6 5 2 7-3s3-2 5-3"/></svg><span>Galeri</span><i class="dot" id="galDot" hidden></i></button>
+    <button class="tab" data-go="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/></svg><span>Kurallar</span></button>
+  </nav>
+</div>
+
+<!-- Detay penceresi -->
+<dialog id="dlg" aria-labelledby="dlgWord">
+  <div class="dlg-in">
+    <button class="x" id="dlgClose" aria-label="Kapat">×</button>
+    <p class="label" id="dlgMeta"></p>
+    <h3 id="dlgWord" class="dlg-word"></h3>
+    <div class="paper"><div id="dlgSvg"></div></div>
+    <p class="tiny center" id="dlgNote"></p>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </div>
+</dialog>
+
+<!-- Paylaşım penceresi (navigator.share yoksa) -->
+<dialog id="shareDlg" aria-labelledby="shTitle">
+  <div class="dlg-in">
+    <button class="x" id="shareClose" aria-label="Kapat">×</button>
+    <h3 id="shTitle" class="dlg-word">Kartını paylaş</h3>
+    <textarea id="shText" readonly rows="3" aria-label="Paylaşım metni"></textarea>
+    <div class="dlg-actions col">
+      <button class="btn primary" id="shCopy">Metni kopyala</button>
+      <a class="btn wa" id="shWa" target="_blank" rel="noopener" href="#">WhatsApp ile gönder</a>
+      <button class="btn ghost" id="shImg">Kartı indir (PNG)</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
