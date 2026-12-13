@@ -219,3 +219,5 @@ textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px
   #intro{display:none}
   .anim .stroke-ink,.anim .stroke-glow{stroke-dashoffset:0}
 }
+
+.brand-img{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:block}
