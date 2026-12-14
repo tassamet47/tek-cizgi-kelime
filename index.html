@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tek Çizgi Kelime — 30 saniye, 1 kelime, tek çizgi</title>
+<title>Tek Çizgi Kelime — 30 saniye, 1 çizim, tek çizgi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
-<meta name="description" content="Kullanıcıya rastgele bir kelime verilir; sadece 30 saniye içinde tek bir çizgi (tek parça) ile o kelimeyi tasvir etmeye çalışır. Çizim otomatik olarak kaydedilir.">
+<meta name="description" content="Muz, ev, kuş, araba… Sana ne çizeceğini söyleriz; yazmadan, kalemini hiç kaldırmadan 30 saniyede tek bir çizgiyle çizersin. Çizimin galerine kaydolur.">
 <meta name="theme-color" content="#1ABC9C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tek Çizgi Kelime — Her Gün 1 Proje">
-<meta property="og:description" content="30 saniye, 1 kelime, **kalemin kağıdan kalkmaması**. Çiz, kaydet, kartını paylaş.">
+<meta property="og:description" content="Muz, ev, kuş, araba… 30 saniyede kalemi kaldırmadan tek çizgiyle çiz, kartını paylaş.">
 <meta property="og:url" content="https://tassamet47.github.io/tek-cizgi-kelime/">
 <meta property="og:image" content="https://tassamet47.github.io/tek-cizgi-kelime/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,23 +50,23 @@
     <section id="v-home" class="view" aria-labelledby="homeTitle">
       <div class="hero">
         <p class="eyebrow">Her gün 1 proje · Çizim oyunu</p>
-        <h1 id="homeTitle">30 saniye, 1 kelime,<br><em>kalem kağıttan kalkmaz.</em></h1>
-        <p class="lead">Sana bir kelime veririz. Sen kalemini hiç kaldırmadan <strong>tek bir çizgiyle</strong> anlatmaya çalışırsın. Çizgin otomatik olarak galerine kaydolur.</p>
+        <h1 id="homeTitle">30 saniye, 1 çizim,<br><em>kalem kağıttan kalkmaz.</em></h1>
+        <p class="lead">Sana ne çizeceğini söyleriz: bir muz, bir ev, bir kuş, bir araba… Onu yazmayacaksın, <strong>çizeceksin</strong>, hem de kalemini hiç kaldırmadan <strong>tek bir çizgiyle</strong>. Çizimin otomatik olarak galerine kaydolur.</p>
 
-        <div class="chips" role="group" aria-label="Kelime kategorisi">
+        <div class="chips" role="group" aria-label="Çizim kategorisi">
           <button class="chip is-on" data-cat="" aria-pressed="true">Hepsi</button>
         </div>
 
         <div class="cta-row">
-          <button id="goPlay" class="btn primary big">Kelime al <span aria-hidden="true">→</span></button>
-          <button id="goDaily" class="btn ghost">Bugünün kelimesi</button>
+          <button id="goPlay" class="btn primary big">Ne çizeceğim? <span aria-hidden="true">→</span></button>
+          <button id="goDaily" class="btn ghost">Bugünün çizimi</button>
         </div>
         <p class="tiny" id="dailyHint"></p>
       </div>
 
       <ol class="steps" aria-label="Nasıl oynanır">
-        <li><b>1</b><span><strong>Kelime al</strong>Rastgele bir kelime gelir.</span></li>
-        <li><b>2</b><span><strong>Tek parça çiz</strong>Süre, kalemi koyunca başlar. Kalemi kaldırırsan çizim biter.</span></li>
+        <li><b>1</b><span><strong>Ne çizeceğini öğren</strong>Rastgele bir şey gelir: muz, ev, kuş, araba…</span></li>
+        <li><b>2</b><span><strong>Yazma, çiz!</strong>Onu tek parça çizgiyle resmet. Süre kalemi koyunca başlar, kalemi kaldırırsan çizim biter.</span></li>
         <li><b>3</b><span><strong>Bitir &amp; kartını paylaş</strong>Çizgin kaydolur, kart hazır olur.</span></li>
       </ol>
 
@@ -84,12 +84,12 @@
           <span class="tag" id="wordCat">Hayvan</span>
           <span class="tag lvl" id="wordLvl">Kolay</span>
         </div>
-        <p class="label">Senin kelimen</p>
+        <p class="label">Bunu çiz ✏️</p>
         <h2 id="wordText" class="word">Kedi</h2>
         <p class="hint" id="hintText" hidden></p>
         <div class="word-actions" id="preActions">
           <button class="link-btn" id="hintBtn">💡 İpucu</button>
-          <button class="link-btn" id="swapBtn">🔀 Başka kelime</button>
+          <button class="link-btn" id="swapBtn">🔀 Başka bir şey</button>
         </div>
       </div>
 
@@ -102,7 +102,7 @@
       <div class="pad-wrap">
         <div class="pad" id="padBox">
           <canvas id="pad" aria-label="Çizim alanı. Parmağınla veya fareyle kalemini kaldırmadan çiz."></canvas>
-          <div class="pad-hint" id="padHint"><span>✍️</span>Parmağını ya da farenin sol tuşunu bırakmadan çiz</div>
+          <div class="pad-hint" id="padHint"><span>✍️</span>Yazı değil, resim! Parmağını ya da farenin sol tuşunu bırakmadan çiz</div>
           <div class="pad-tip" id="padTip"></div>
         </div>
       </div>
@@ -130,12 +130,13 @@
           <button class="btn ghost" id="replayBtn">▶ Yeniden izle</button>
           <button class="btn ghost" id="retryBtn">↻ Tekrar dene</button>
         </div>
-        <button class="btn soft" id="nextBtn">Yeni kelime →</button>
+        <button class="btn soft" id="nextBtn">Yeni çizim →</button>
       </div>
       <aside class="support">
         <p><strong>Beğendin mi?</strong> Bu proje reklamsız ve ücretsiz. Bir çay ısmarlamak istersen:</p>
         <a class="donate wide" href="https://www.shopier.com/TheGELISIM/54128400" target="_blank" rel="noopener">☕ Destek ol</a>
       </aside>
+      <div data-hg1-hub></div>
     </section>
 
     <!-- GALERİ -->
@@ -149,8 +150,8 @@
       <div id="galGrid" class="grid"></div>
       <div id="galEmpty" class="empty" hidden>
         <div class="empty-art" aria-hidden="true"></div>
-        <p><strong>Henüz bir çizgin yok.</strong><br>İlk kelimeni al, ilk çizgini galeriye as.</p>
-        <button class="btn primary" data-go="play">İlk kelimeyi al</button>
+        <p><strong>Henüz bir çizgin yok.</strong><br>İlk çizimini yap, galeriye as.</p>
+        <button class="btn primary" data-go="play">İlk çizimini yap</button>
       </div>
       <h3 class="h3">Stüdyo seçkisi</h3>
       <p class="lead small">Tek çizgiyle neler yapılabileceğine ilham:</p>
@@ -162,13 +163,13 @@
       <h2 id="howTitle" class="h2">Nasıl oynanır?</h2>
       <div class="rule-card">
         <h3>Altın kural</h3>
-        <p>Çizgi <strong>tek parça</strong> olmalı. Parmağını (ya da fare tuşunu) kaldırdığın an çizim biter. Süre ilk dokunuşta başlar ve <strong>30 saniye</strong> sürer.</p>
+        <p>Sana verilen şeyi <strong>yazmıyorsun, çiziyorsun</strong>. Çizgi <strong>tek parça</strong> olmalı. Parmağını (ya da fare tuşunu) kaldırdığın an çizim biter. Süre ilk dokunuşta başlar ve <strong>30 saniye</strong> sürer.</p>
       </div>
       <ul class="tips">
-        <li><b>Önce düşün</b> Süre başlamadan önce kelimeyi aklında şekillendir; süre ilk dokunuşta başlıyor.</li>
+        <li><b>Önce düşün</b> Süre başlamadan önce o şeyin şeklini aklında canlandır; süre ilk dokunuşta başlıyor.</li>
         <li><b>Çizgiyi geri sar</b> Aynı yerden tekrar geçmek serbest. Kapı, göz, kanat için çizgiyi geri sür.</li>
         <li><b>Sade ol</b> En çok beğenilen çizgiler az ayrıntılı, çok net olanlar.</li>
-        <li><b>İpucu al</b> Kelime zor mu? “İpucu” düğmesi başlangıç için küçük bir fikir verir.</li>
+        <li><b>İpucu al</b> Zor bir şey mi geldi? “İpucu” düğmesi başlangıç için küçük bir fikir verir.</li>
       </ul>
       <div class="rule-card soft">
         <h3>Gizlilik</h3>
@@ -181,6 +182,8 @@
   <footer class="foot">
     <a class="foot-link" href="https://tassamet47.github.io/hergun1proje/" target="_blank" rel="noopener">Her Gün 1 Proje · hergun1site</a>
   </footer>
+
+  <div class="hub-slot" data-hg1-hub></div>
 
   <nav class="tabs" aria-label="Ana gezinme">
     <button class="tab is-on" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg><span>Ana sayfa</span></button>
@@ -218,9 +221,46 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){try{var k='tek-cizgi-kelime',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
+<!-- HG1X:start — ortak blok: ana site kartı + parlayan destek butonları (tüm sitelerde aynı) -->
+<style id="hg1x-css">
+a[href*="shopier.com"]{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#FFE27A 0%,#FFC53D 45%,#FF9F2E 100%)!important;color:#2B1700!important;-webkit-text-fill-color:#2B1700;font-weight:800!important;text-decoration:none!important;text-shadow:none!important;border-color:transparent!important;animation:hg1x-glow 2.4s ease-in-out infinite!important;transition:transform .15s}
+a[href*="shopier.com"] svg{color:#2B1700!important;stroke:#2B1700}
+a[href*="shopier.com"]::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:hg1x-shine 3.2s ease-in-out infinite;pointer-events:none;z-index:2}
+a[href*="shopier.com"]:active{transform:scale(.96)}
+a[href*="shopier.com"].hg1x-bare{display:inline-flex;align-items:center;gap:.35em;padding:.55em 1.1em;border-radius:999px;margin-top:8px}
+@keyframes hg1x-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,184,40,.65),0 4px 14px -4px rgba(255,140,0,.8)}50%{box-shadow:0 0 0 7px rgba(255,184,40,0),0 4px 22px -2px rgba(255,170,0,.95)}}
+@keyframes hg1x-shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.hg1x-hub{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:calc(100% - 4px);max-width:520px;margin:18px auto;padding:13px 14px;border-radius:18px;text-decoration:none!important;text-align:left;color:#FFF6DD;background:radial-gradient(120% 140% at 0% 0%,#2C2163 0%,#141034 55%,#0D0A1F 100%);border:1.5px solid rgba(255,197,61,.55);box-shadow:0 8px 26px -10px rgba(13,10,31,.75),inset 0 0 0 1px rgba(255,255,255,.04);font-family:inherit;line-height:1.25;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.hg1x-hub:active{transform:scale(.98)}
+.hg1x-hub span{display:block;margin:0;padding:0;background:none;border:0;box-shadow:none;text-transform:none;letter-spacing:normal;font-family:inherit}
+.hg1x-hub img{width:46px;height:46px;flex:0 0 46px;border-radius:12px;object-fit:cover;background:#0D0A1F}
+.hg1x-hub .hg1x-t{flex:1;min-width:0;display:flex!important;flex-direction:column;gap:3px}
+.hg1x-hub .hg1x-b{font-size:15px;font-weight:800;color:#FFC53D;letter-spacing:-.01em}
+.hg1x-hub .hg1x-s{font-size:12.5px;font-weight:500;color:rgba(255,246,221,.78)}
+.hg1x-hub .hg1x-ar{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#FFC53D!important;color:#0D0A1F;font-size:18px;font-weight:900;animation:hg1x-nudge 1.8s ease-in-out infinite}
+@keyframes hg1x-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){a[href*="shopier.com"],a[href*="shopier.com"]::after,.hg1x-hub .hg1x-ar{animation:none!important}a[href*="shopier.com"]{box-shadow:0 0 0 3px rgba(255,197,61,.35),0 4px 18px -4px rgba(255,150,0,.9)}}
+</style>
+<script>
+(function(){
+  var HUB='<a class="hg1x-hub" href="https://tassamet47.github.io/hergun1proje/" target="_blank" rel="noopener"><img src="https://tassamet47.github.io/hergun1proje/logo.webp" alt="" width="46" height="46" loading="lazy"><span class="hg1x-t"><span class="hg1x-b">Daha fazla eğlenceli ve eğitici site</span><span class="hg1x-s">Her Gün 1 Proje\'nin tüm sitelerine buradan ulaşabilirsin</span></span><span class="hg1x-ar" aria-hidden="true">→</span></a>';
+  function fill(){
+    document.querySelectorAll('[data-hg1-hub]:not([data-done])').forEach(function(el){el.innerHTML=HUB;el.setAttribute('data-done','')});
+    document.querySelectorAll('a[href*="shopier.com"]:not([data-hg1x])').forEach(function(a){
+      a.setAttribute('data-hg1x','');
+      var cs=getComputedStyle(a);
+      if(cs.display==='inline'&&parseFloat(cs.paddingLeft)<4)a.classList.add('hg1x-bare');
+    });
+  }
+  fill();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fill,60)}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- HG1X:end -->
 </body>
 </html>

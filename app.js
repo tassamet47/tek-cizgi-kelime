@@ -114,7 +114,7 @@
     $('#stFav').textContent = store.drawings.filter(function (d) { return d.fav; }).length;
     var dw = dailyWord();
     var did = store.drawings.some(function (d) { return d.daily === dayKey(); });
-    $('#dailyHint').textContent = did ? 'Bugünün kelimesini çizdin: “' + dw.t + '”. Yarın yenisi gelecek.' : 'Bugünün kelimesi herkes için aynı. Sen de dene!';
+    $('#dailyHint').textContent = did ? 'Bugünün çizimini yaptın: “' + dw.t + '”. Yarın yenisi gelecek.' : 'Bugün herkes aynı şeyi çiziyor. Sen de dene!';
     $('#galDot').hidden = true;
   }
   function dailyWord() {
@@ -274,7 +274,7 @@
     }).join('');
     $('#galEmpty').hidden = list.length > 0;
     if (!list.length && gFilter === 'fav') $('#galEmpty').querySelector('p').innerHTML = '<strong>Favorin yok.</strong><br>Galerideki bir çizimi açıp ♥ ile favorile.';
-    else $('#galEmpty').querySelector('p').innerHTML = '<strong>Henüz bir çizgin yok.</strong><br>İlk kelimeni al, ilk çizgini galeriye as.';
+    else $('#galEmpty').querySelector('p').innerHTML = '<strong>Henüz bir çizgin yok.</strong><br>İlk çizimini yap, galeriye as.';
     $('#exGrid').innerHTML = D.examples.map(function (x, i) {
       return '<button class="gi" data-ex="' + i + '" aria-label="' + esc(x.word) + ' örneğini aç"><div class="paper"><div>' + svgFor(x.d) + '</div></div><span class="gw">' + esc(x.word) + '</span><span class="gm">Stüdyo seçkisi</span></button>';
     }).join('');
@@ -288,7 +288,7 @@
     $('#dlgNote').textContent = rec ? (rec.badge + ' · ' + new Date(rec.ts).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + (rec.auto ? ' · rastgele çizgi' : '')) : ex.note;
     var a = $('#dlgActions');
     if (rec) a.innerHTML = '<button class="btn primary" data-a="share">📤 Paylaş</button><button class="btn ghost" data-a="replay">▶ İzle</button><button class="btn ghost" data-a="fav" aria-pressed="' + !!rec.fav + '">' + (rec.fav ? '♥ Favoride' : '♡ Favori') + '</button><button class="btn ghost" data-a="del">Sil</button>';
-    else a.innerHTML = '<button class="btn primary" data-a="draw">Bu kelimeyi çiz</button><button class="btn ghost" data-a="replay">▶ İzle</button>';
+    else a.innerHTML = '<button class="btn primary" data-a="draw">Bunu sen de çiz</button><button class="btn ghost" data-a="replay">▶ İzle</button>';
     dlg.dataset.word = rec ? rec.word : ex.word;
     if (!dlg.open) dlg.showModal();
   }
@@ -317,7 +317,7 @@
   var shDlg = $('#shareDlg'), shRec = null;
   function shareText(r) {
     var url = location.href.split('#')[0];
-    return '“' + r.word + '” kelimesini ' + fmt(r.dur, 1) + ' saniyede TEK ÇİZGİYLE çizdim ✍️ (' + r.badge + '). Sen de dene: ' + url;
+    return '“' + r.word + '” dediler, ' + fmt(r.dur, 1) + ' saniyede kalemi kaldırmadan TEK ÇİZGİYLE çizdim ✍️ (' + r.badge + '). Sen de dene: ' + url;
   }
   function cardBlob(r) {
     return new Promise(function (res) {
