@@ -345,17 +345,12 @@
     });
   }
   function shareRec(r) {
-    if (!r) return; shRec = r;
-    var text = shareText(r), url = location.href.split('#')[0];
+    if (!r) return; shRec = r; if (dlg.open) dlg.close();
+    var url = location.href.split('#')[0], text = shareText(r).replace(url, '').trim();
     var ready = (document.fonts && document.fonts.ready) || Promise.resolve();
-    ready.then(function () { return cardBlob(r); }).then(function (blob) {
-      var file = blob && window.File ? new File([blob], 'tek-cizgi-' + r.word.toLowerCase().replace(/\s+/g, '-') + '.png', { type: 'image/png' }) : null;
-      if (navigator.share) {
-        var data = file && navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text: text, title: 'Tek Çizgi Kelime' } : { title: 'Tek Çizgi Kelime', text: text, url: url };
-        return navigator.share(data).catch(function (err) { if (err && err.name === 'AbortError') return; openShareSheet(text); });
-      }
-      openShareSheet(text);
-    }).catch(function () { openShareSheet(text); });
+    HG1X.share({ heading: 'Kartını paylaş', title: 'Tek Çizgi Kelime', text: text, url: url,
+      filename: 'tek-cizgi-' + r.word.toLowerCase().replace(/\s+/g, '-') + '.png',
+      image: function () { return ready.then(function () { return cardBlob(r); }); } });
   }
   function openShareSheet(text) {
     $('#shText').value = text; $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
