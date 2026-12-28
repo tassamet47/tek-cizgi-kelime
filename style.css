@@ -97,10 +97,10 @@ h1 em{font-style:normal;color:var(--teal-d);background:linear-gradient(transpare
   background-image:radial-gradient(circle,#e1eeea 1.2px,transparent 1.6px);background-size:26px 26px}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
 .pad.live{box-shadow:6px 6px 0 var(--ink)}
-.pad.shake{animation:shake .4s}
+.pad.shake{border-color:var(--warn)}
 @keyframes shake{20%{transform:translateX(-7px)}50%{transform:translateX(7px)}80%{transform:translateX(-4px)}}
 .pad-hint{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--ink2);font-weight:600;font-size:15px;pointer-events:none;transition:opacity .25s}
-.pad-hint span{font-size:34px;animation:wob 2.4s ease-in-out infinite}
+.pad-hint span{font-size:34px}
 @keyframes wob{50%{transform:translateX(10px) rotate(8deg)}}
 .pad.live .pad-hint,.pad.done .pad-hint{opacity:0}
 .pad-tip{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;pointer-events:none;opacity:0;
