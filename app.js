@@ -155,13 +155,16 @@
     ctx.shadowColor = 'rgba(26,188,156,.9)'; ctx.shadowBlur = 14 * (cv.width / 1000) * 2.2;
   }
   function clearCanvas() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore(); }
+  // Sadeleştirme: aynı kelimeyi yeniden çizerken önceki en kısa çizginin %15 altı hedeflenir
+  function enKisa(w, haric) { return store.drawings.reduce(function (a, d) { return d.word === w && !d.auto && d.id !== haric && d.len < a ? d.len : a; }, Infinity); }
+  function hedef() { var e = word ? enKisa(word.t) : Infinity, h = Math.round(cm(e * .85)); return isFinite(e) && h >= 20 ? h : 0; }
   function resetRun() {
     clearTimeout(resetT); clearInterval(autoTimer); cancelAnimationFrame(raf);
     pts = []; started = false; drawing = false; locked = false; auto = false; lastMid = null;
     setupCanvas(); clearCanvas();
     box.classList.remove('live', 'done'); document.body.classList.remove('playing');
     $('#preActions').hidden = false; $('#finishBtn').disabled = true; $('#autoBtn').disabled = false;
-    setTime(S.timeLimit); $('#status').textContent = 'Kalemi tuvale koy, süre başlasın.';
+    setTime(S.timeLimit); var hd = hedef(); $('#status').textContent = hd ? 'Daha sade çiz: ' + hd + ' cm altında anlat.' : 'Kalemi tuvale koy, süre başlasın.';
     $('.timerbar').classList.remove('warn'); $('.timerline').classList.remove('warn');
   }
   function stopRun(silent) { clearTimeout(resetT); clearInterval(autoTimer); cancelAnimationFrame(raf); locked = true; drawing = false; document.body.classList.remove('playing'); }
@@ -177,7 +180,7 @@
   function begin() {
     started = true; t0 = performance.now();
     box.classList.add('live'); document.body.classList.add('playing'); $('#preActions').hidden = true;
-    $('#finishBtn').disabled = false; $('#status').textContent = 'Çiziyorsun… kalemi kaldırma!';
+    $('#finishBtn').disabled = false; var hd = hedef(); $('#status').textContent = 'Çiziyorsun… kalemi kaldırma!' + (hd ? ' Hedef ' + hd + ' cm' : '');
     tick();
   }
   function tick() {
@@ -218,7 +221,7 @@
   function finish(reason) {
     if (locked || !started) return;
     locked = true; drawing = false; cancelAnimationFrame(raf); clearInterval(autoTimer);
-    var dur = Math.min(S.timeLimit, (performance.now() - t0) / 1000);
+    var hdf = hedef(), dur = Math.min(S.timeLimit, (performance.now() - t0) / 1000);
     var m = measure(pts);
     document.body.classList.remove('playing');
     if (m.len < S.minLen) {
@@ -230,7 +233,7 @@
     var flat = pts.slice(); var maxN = 900;
     if (flat.length > maxN * 2) { var step = Math.ceil(flat.length / 2 / maxN), o = []; for (var i = 0; i < flat.length; i += 2 * step) o.push(flat[i], flat[i + 1]); o.push(flat[flat.length - 2], flat[flat.length - 1]); flat = o; }
     var rec = { id: Date.now().toString(36) + Math.floor(Math.random() * 99), word: word.t, cat: word.c, pts: flat, len: Math.round(m.len), turns: m.turns, dur: Math.round(dur * 10) / 10, ts: Date.now(), fav: false, auto: auto, daily: isDaily ? dayKey() : null };
-    rec.badge = badge(m, dur);
+    rec.badge = badge(m, dur); if (hdf && !auto) rec.hedef = hdf; if (rec.hedef && cm(m.len) < rec.hedef) rec.badge = 'Daha Sade';
     store.drawings.unshift(rec);
     if (!auto) { var k = dayKey(); if (store.days.indexOf(k) < 0) store.days.push(k); }
     while (store.drawings.length > 40) { var idx = -1, j; for (j = store.drawings.length - 1; j >= 0; j--) if (!store.drawings[j].fav) { idx = j; break; } if (idx < 0) idx = store.drawings.length - 1; store.drawings.splice(idx, 1); }
@@ -256,6 +259,8 @@
     last = r; show('result', false);
     $('#resBadge').textContent = 'Rozet · ' + r.badge;
     $('#resTitle').textContent = r.auto ? 'Rastgele çizgi hazır' : (r.dur >= 20 ? 'Son saniyeye kadar çizdin!' : 'Çizgin hazır!');
+    if (r.hedef) $('#resTitle').textContent = cm(r.len) < r.hedef ? 'Daha sade anlattın!' : 'Hedef ' + r.hedef + ' cm idi';
+    $('#retryBtn').textContent = !r.auto && cm(r.len * .85) >= 20 ? 'Daha kısa çizgiyle dene' : '↻ Tekrar dene';
     $('#resWord').textContent = r.word; $('#resDur').textContent = fmt(r.dur, 1);
     $('#resSvg').innerHTML = svgFor(ptsToPath(r.pts), true);
     $('#resFacts').innerHTML = '<li><b>' + fmt(r.dur, 1) + '</b><span>saniye</span></li><li><b>' + fmt(cm(r.len)) + ' cm</b><span>çizgi boyu</span></li><li><b>' + r.turns + '</b><span>keskin dönüş</span></li>';
