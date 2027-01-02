@@ -66,6 +66,7 @@
         <div class="cta-row">
           <button id="goPlay" class="btn primary big">Ne çizeceğim? <span aria-hidden="true">→</span></button>
           <button id="goDaily" class="btn ghost">Bugünün çizimi</button>
+          <button id="goOda" class="btn ghost">Arkadaşlarla çiz</button>
         </div>
         <p class="tiny" id="dailyHint"></p>
       </div>
@@ -119,6 +120,9 @@
       </div>
       <p class="tiny center">Ekrana dokunamıyor musun? “Dokunmadan dene” rastgele bir çizgi çizer.</p>
     </section>
+
+    <!-- BİRLİKTE: coop.js doldurur -->
+    <section id="v-oda" class="view" hidden aria-label="Çiz ve bil"></section>
 
     <!-- SONUÇ -->
     <section id="v-result" class="view" hidden aria-labelledby="resTitle">
@@ -229,7 +233,9 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script src="oda.js?v=2"></script>
+<script src="coop.js?v=1"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ziyaret sayacı: Her Gün 1 Proje ana sayfasındaki "En çok ziyaret edilenler" için. Cihaz başına günde 1 kez sayılır. */(function(){try{var k='tek-cizgi-kelime',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
 <!-- HAK:start (tools/seo.mjs üretir) -->

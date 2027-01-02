@@ -71,7 +71,7 @@
   function fmt(n, d) { return n.toFixed(d || 0).replace('.', ','); }
 
   /* ---------- yönlendirme ---------- */
-  var views = ['home', 'play', 'result', 'gallery', 'how'];
+  var views = ['home', 'play', 'result', 'gallery', 'how', 'oda'];
   var cur = 'home';
   function show(v, push) {
     if (v === 'result' && !last) v = 'home';
@@ -89,7 +89,7 @@
   }
   function route() {
     var h = (location.hash || '').slice(1);
-    if (views.indexOf(h) < 0 || h === 'result') h = 'home';
+    if (views.indexOf(h) < 0 || h === 'result' || h === 'oda') h = 'home';
     if (h !== cur) show(h, false);
   }
 
@@ -424,5 +424,6 @@
   intro();
   pickWord(); store.seen.pop(); // ilk kelimeyi "görülmüş" sayma
   renderHome();
+  window.G = { D: D, esc: esc, show: show, toast: toast, svgFor: svgFor, ptsToPath: ptsToPath, cur: function () { return cur; } };
   route();
 })();
